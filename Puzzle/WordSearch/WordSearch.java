@@ -48,14 +48,26 @@ public class WordSearch {
                     ".\\Data\\WordSearch\\Words",
                     "Select which words file you would like to use.\n(Provide just the number of the file you are choosing.)");
             } else if(input.equals("4")) {
-               solutionsFile = wordSearchUtilities.findSolutions(scanner, charactersFile, wordsFile);
+                if(charactersFile == null) { 
+                    System.out.println("You must select a character file before requesting a solution be created.");
+                } else if(wordsFile == null) {
+                    System.out.println("You must select a word file before requesting a solution be created.");
+                } else {
+                    solutionsFile = wordSearchUtilities.findSolutions(scanner, charactersFile, wordsFile);
+                }
             } else if(input.equals("5")) {
                 solutionsFile = fileHandling.findAFile(
                     scanner,
                     ".\\Data\\WordSearch\\Solutions",
                     "Select which solutions file you would like to use.\n(Provide just the number of the file you are choosing.)");
             } else if(input.equals("6")) {
-                wordSearchUtilities.applySolutions(scanner, dimensionsFile, solutionsFile);
+                if(dimensionsFile == null) {
+                    System.out.println("You must select a dimensions file before requesting a solution be applied.");
+                } else if(solutionsFile == null) {
+                    System.out.println("You must select a solutions file before requesting a solution be applied.");
+                } else {
+                    wordSearchUtilities.applySolutions(scanner, dimensionsFile, solutionsFile);
+                }
             } else if(input.equals("7")) {
                 System.out.println("There is no 3 option yet.");
             } else {

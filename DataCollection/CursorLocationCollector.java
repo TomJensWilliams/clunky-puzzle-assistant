@@ -36,4 +36,27 @@ public class CursorLocationCollector {
         }
         return output;
     }
+
+    public int[][] guidedCursorLocations(Scanner scanner, String[] prompts) {
+        ArrayList<Point> points = new ArrayList<>();
+        for(int index = 0; index < prompts.length; index++) {
+            System.out.println(prompts[index]);
+            String endInput = scanner.nextLine();
+            if(endInput.isEmpty()) {
+                Point location = MouseInfo.getPointerInfo().getLocation();
+                points.add(location);
+            } else {
+                System.out.println("This is an unhandled key.");
+                index--;
+            }
+        }
+        int[][] output = new int[points.size()][2];
+        int index = 0;
+        for(Point point: points) {
+            output[index][0] = point.x;
+            output[index][1] = point.y;
+            index++;
+        }
+        return output;
+    }
 }
