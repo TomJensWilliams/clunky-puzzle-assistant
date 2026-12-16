@@ -9,7 +9,7 @@ import java.io.File;
 import java.io.IOException;
 
 public class Jigsaw {
-        public static void main(String[] args) throws IOException, AWTException, InterruptedException {        
+        public static void main(String[] args) throws Exception, IOException, AWTException, InterruptedException {        
         Scanner scanner = new Scanner(System.in);
         JigsawUtilities jigsawUtilities = new JigsawUtilities();
         FileHandling fileHandling = new FileHandling();
@@ -31,6 +31,10 @@ public class Jigsaw {
                     "Select which dimensions file you would like to use.\n(Provide just the number of the file you are choosing.)");
             } else if(input.equals("2")) {
                 jigsawUtilities.cyclone(dimensionsFile);
+            } else if(input.equals("3")) {
+                jigsawUtilities.whirlpool(dimensionsFile);
+            } else if(input.equals("4")) {
+                jigsawUtilities.distributePieces(dimensionsFile);
             } else {
                 break;
             }
