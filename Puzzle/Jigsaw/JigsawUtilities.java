@@ -20,8 +20,10 @@ public class JigsawUtilities {
         String[] prompts = {
             "Place your cursor on the top-left corner of the puzzle screen, and then press enter.",
             "Place your cursor on the top-left corner of the puzzle, and then press enter.",
-            "Place your cursor on the bottom-right corner of a puzzle pieze place in the top-left corner of the puzzle, and then press enter.",
-            "Place your cursor on the top-left corner of a puzzle pieze place in the bottom-right corner of the puzzle, and then press enter.",
+            "Place your cursor on the bottom-right corner of a puzzle piece placed in the top-left corner of the puzzle, and then press enter.",
+            "Place your cursor on the bottom-right corner of a puzzle piece place with its top-left corner touching the bottom-right corner of a piece placed in the top-left corner of the puzzle, and then press enter.",
+            "Place your cursor on the top-left corner of a puzzle piece placed with its bottom-right corner touching the top-left corner of a piece placed in the bottom-right corner of the puzzle, and press enter.",
+            "Place your cursor on the top-left corner of a puzzle piece placed in the bottom-right corner of the puzzle, and then press enter.",
             "Place your cursor on the bottom-right corner of the puzzle, and then press enter.",
             "Place your cursor on the bottom-right corner of the puzzle screen, and then press enter."
         };
@@ -51,100 +53,130 @@ public class JigsawUtilities {
     }
 
     enum Position {
-        SCREEN_TOP_LEFT(0),
-        SCREEN_TOP_RIGHT(1),
-        SCREEN_BOTTOM_LEFT(2),
-        SCREEN_BOTTOM_RIGHT(3),
-        PUZZLE_TOP_LEFT(4),
-        PUZZLE_TOP_RIGHT(5),
-        PUZZLE_BOTTOM_LEFT(6),
-        PUZZLE_BOTTOM_RIGHT(7),
-        TOP_LEFT_PIECE_CENTER(8),
-        TOP_RIGHT_PIECE_CENTER(9),
-        BOTTOM_LEFT_PIECE_CENTER(10),
-        BOTTOM_RIGHT_PIECE_CENTER(11),
-        TOP_LEFT_SIDE_PIECE_PILE_CENTER(12),
-        TOP_RIGHT_SIDE_PIECE_PILE_CENTER(13),
-        BOTTOM_LEFT_SIDE_PIECE_PILE_CENTER(14),
-        BOTTOM_RIGHT_SIDE_PIECE_PILE_CENTER(15),
-        PUZZLE_CENTER(16),
-        CENTER_PIECES_PILE_CENTER(17),
+        SCREEN_TOP_LEFT,
+        SCREEN_TOP_RIGHT,
+        SCREEN_BOTTOM_LEFT,
+        SCREEN_BOTTOM_RIGHT,
+        PUZZLE_TOP_LEFT,
+        PUZZLE_TOP_RIGHT,
+        PUZZLE_BOTTOM_LEFT,
+        PUZZLE_BOTTOM_RIGHT,
+        TOP_LEFT_PIECE_CENTER,
+        TOP_RIGHT_PIECE_CENTER,
+        BOTTOM_LEFT_PIECE_CENTER,
+        BOTTOM_RIGHT_PIECE_CENTER,
+        TOP_LEFT_SIDE_PIECE_PILE_CENTER,
+        TOP_RIGHT_SIDE_PIECE_PILE_CENTER,
+        BOTTOM_LEFT_SIDE_PIECE_PILE_CENTER,
+        BOTTOM_RIGHT_SIDE_PIECE_PILE_CENTER,
+        PUZZLE_CENTER,
+        CENTER_PIECES_PILE_CENTER,
+        PUZZLE_PIECE_DIMENSIONS
     }
 
-    public int[][] parseDimensionsFileToLocations(File dimensionsFile) {
+    public int[][] parseDimensionsFileToLocations(File dimensionsFile) throws IOException {
         int[][] locationCoordinates = parseDimensionsFile(dimensionsFile);        
-        int size = 0;
-        int[][] output = new int[size][2];
-        output[POSITION.SCREEN_TOP_LEFT.ordinal()] = {locationCoordinates[0][0], locationCoordinates[0][1]};
-        output[POSITION.SCREEN_TOP_RIGHT.ordinal()] = {locationCoordinates[5][0], locationCoordinates[0][1]};
-        output[POSITION.SCREEN_BOTTOM_LEFT.ordinal()] = {locationCoordinates[0][0], locationCoordinates[5][1]};
-        output[POSITION.SCREEN_BOTTOM_RIGHT.ordinal()] = {locationCoordinates[5][0], locationCoordinates[5][1]};
-        output[POSITION.PUZZLE_TOP_LEFT.ordinal()] = {locationCoordinates[1][0], locationCoordinates[1][1]};
-        output[POSITION.PUZZLE_TOP_RIGHT.ordinal()] = {locationCoordinates[4][0], locationCoordinates[1][1]};
-        output[POSITION.PUZZLE_BOTTOM_LEFT.ordinal()] = {locationCoordinates[1][0], locationCoordinates[4][1]};
-        output[POSITION.PUZZLE_TOP_RIGHT.ordinal()] = {locationCoordinates[4][0], locationCoordinates[4][1]};
-        output[POSITION.TOP_LEFT_PIECE_CENTER.ordinal()] = {(locationCoordinatess[][] + locationCoordinates[][]) / 2, (locationCoordinates[][] + locationCoordinates[][]) / 2};
-        output[POSITION.TOP_RIGHT_PIECE_CENTER.ordinal()] =
-        output[POSITION.BOTTOM_LEFT_PIECE_CENTER.ordinal()] =
-        output[POSITION.BOTTOM_RIGHT_PIECE_CENTER.ordinal()] =
+        int[][] output = new int[Position.values().length][2];
+        output[Position.SCREEN_TOP_LEFT.ordinal()][0] = locationCoordinates[0][0];
+        output[Position.SCREEN_TOP_LEFT.ordinal()][1] = locationCoordinates[0][1];
+        output[Position.SCREEN_TOP_RIGHT.ordinal()][0] = locationCoordinates[7][0];
+        output[Position.SCREEN_TOP_RIGHT.ordinal()][1] = locationCoordinates[0][1];
+        output[Position.SCREEN_BOTTOM_LEFT.ordinal()][0] = locationCoordinates[0][0];
+        output[Position.SCREEN_BOTTOM_LEFT.ordinal()][1] = locationCoordinates[7][1];
+        output[Position.SCREEN_BOTTOM_RIGHT.ordinal()][0] = locationCoordinates[7][0];
+        output[Position.SCREEN_BOTTOM_RIGHT.ordinal()][1] = locationCoordinates[7][1];
+          
+        output[Position.PUZZLE_TOP_LEFT.ordinal()][0] = locationCoordinates[1][0];
+        output[Position.PUZZLE_TOP_LEFT.ordinal()][1] = locationCoordinates[1][1];
+        output[Position.PUZZLE_TOP_RIGHT.ordinal()][0] = locationCoordinates[6][0];
+        output[Position.PUZZLE_TOP_RIGHT.ordinal()][1] = locationCoordinates[1][1];
+        output[Position.PUZZLE_BOTTOM_LEFT.ordinal()][0] = locationCoordinates[1][0];
+        output[Position.PUZZLE_BOTTOM_LEFT.ordinal()][1] = locationCoordinates[6][1];
+        output[Position.PUZZLE_TOP_RIGHT.ordinal()][0] = locationCoordinates[6][0];
+        output[Position.PUZZLE_TOP_RIGHT.ordinal()][1] = locationCoordinates[6][1];
         
+        output[Position.TOP_LEFT_PIECE_CENTER.ordinal()][0] = (locationCoordinates[1][0] + locationCoordinates[2][0]) / 2;
+        output[Position.TOP_LEFT_PIECE_CENTER.ordinal()][1] = (locationCoordinates[1][1] + locationCoordinates[2][1]) / 2;
+        output[Position.TOP_RIGHT_PIECE_CENTER.ordinal()][0] = (locationCoordinates[5][0] + locationCoordinates[6][0]) / 2;
+        output[Position.TOP_RIGHT_PIECE_CENTER.ordinal()][1] = (locationCoordinates[1][1] + locationCoordinates[2][1]) / 2;
+        output[Position.BOTTOM_LEFT_PIECE_CENTER.ordinal()][0] = (locationCoordinates[1][0] + locationCoordinates[2][0]) / 2;
+        output[Position.BOTTOM_LEFT_PIECE_CENTER.ordinal()][1] = (locationCoordinates[5][1] + locationCoordinates[6][1]) / 2;
+        output[Position.BOTTOM_RIGHT_PIECE_CENTER.ordinal()][0] = (locationCoordinates[5][0] + locationCoordinates[6][1]) / 2;
+        output[Position.BOTTOM_RIGHT_PIECE_CENTER.ordinal()][1] = (locationCoordinates[5][1] + locationCoordinates[6][1]) / 2;
         
-        
-        output[POSITION..ordinal()] = {locationCoordinates[][0], locationCoordinates[][1]};
+        output[Position.TOP_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()][0] = (locationCoordinates[2][0] + locationCoordinates[3][0]) / 2;
+        output[Position.TOP_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()][1] = (locationCoordinates[1][1] + locationCoordinates[2][1]) / 2;
+        output[Position.TOP_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()][0] = (locationCoordinates[5][0] + locationCoordinates[6][0]) / 2;
+        output[Position.TOP_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()][1] = (locationCoordinates[2][1] + locationCoordinates[3][1]) / 2;
+        output[Position.BOTTOM_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()][0] = (locationCoordinates[4][0] + locationCoordinates[5][0]) / 2;
+        output[Position.BOTTOM_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()][1] = (locationCoordinates[5][1] + locationCoordinates[6][1]) / 2;
+        output[Position.BOTTOM_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()][0] = (locationCoordinates[1][0] + locationCoordinates[2][1]) / 2;
+        output[Position.BOTTOM_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()][1] = (locationCoordinates[4][1] + locationCoordinates[5][1]) / 2;
+
+        output[Position.PUZZLE_CENTER.ordinal()][0] = (locationCoordinates[1][0] + locationCoordinates[6][0]) / 2;
+        output[Position.PUZZLE_CENTER.ordinal()][1] = (locationCoordinates[1][1] + locationCoordinates[6][1]) / 2;
+        output[Position.CENTER_PIECES_PILE_CENTER.ordinal()][0] = (locationCoordinates[2][0] + locationCoordinates[3][0]) / 2;
+        output[Position.CENTER_PIECES_PILE_CENTER.ordinal()][1] = (locationCoordinates[2][1] + locationCoordinates[3][1]) / 2;
+        output[Position.PUZZLE_PIECE_DIMENSIONS.ordinal()][0] = locationCoordinates[2][0] - locationCoordinates[1][0];
+        output[Position.PUZZLE_PIECE_DIMENSIONS.ordinal()][1] = locationCoordinates[2][1] - locationCoordinates[1][1];
+
         return output;
     }
 
     public void cyclone(File dimensionsFile) throws IOException, AWTException, InterruptedException {
         MouseInteractivity mouseInteractivity = new MouseInteractivity();
-        int[][] dimensions = parseDimensionsFile(dimensionsFile);
-        int centerOfPuzzleX = (dimensions[1][0] + dimensions[3][0]) / 2;
-        int centerOfPuzzleY = (dimensions[1][1] + dimensions[3][1]) / 2;
-        int puzzlePieceWidth = dimensions[2][0] - dimensions[1][0];
-        int puzzlePieceHeight = dimensions[2][1] - dimensions[1][1];
-        int upperLeftBoundaryX = dimensions[0][0] + (puzzlePieceWidth / 2);
-        int upperLeftBoundaryY = dimensions[0][1] + (puzzlePieceHeight / 2);
-        int lowerRightBoundaryX = dimensions[4][0] - (puzzlePieceWidth / 2);
-        int lowerRightBoundaryY = dimensions[4][1] - (puzzlePieceHeight / 2);
-        int xStep = 25;
-        int yStep = 25;
-        int left = upperLeftBoundaryX;
-        int right = lowerRightBoundaryX;
-        int top = upperLeftBoundaryY;
-        int bottom = lowerRightBoundaryY;
-        while (left <= right && top <= bottom) {
-            for (int x = left; x <= right; x += xStep) {
+        int[][] dimensions = parseDimensionsFileToLocations(dimensionsFile);
+        int[] centerOfPuzzle = dimensions[Position.PUZZLE_CENTER.ordinal()];
+        int[] puzzlePieceDimensions = dimensions[Position.PUZZLE_PIECE_DIMENSIONS.ordinal()];
+        int[] steps = { (puzzlePieceDimensions[0] / 3), (puzzlePieceDimensions[1] / 3)};
+        int boundaries[][] = {
+            {
+                dimensions[Position.SCREEN_TOP_LEFT.ordinal()][0] + (puzzlePieceDimensions[0] / 2),
+                dimensions[Position.SCREEN_BOTTOM_RIGHT.ordinal()][0] - (puzzlePieceDimensions[0] / 2)
+            },
+            {
+                dimensions[Position.SCREEN_TOP_LEFT.ordinal()][1] + (puzzlePieceDimensions[1] / 2),
+                dimensions[Position.SCREEN_BOTTOM_RIGHT.ordinal()][1] - (puzzlePieceDimensions[1] / 2)
+            }
+        };
+        int movementPortion = 30;
+        int delayTime = 1;
+        while (boundaries[0][0] <= boundaries[0][1] && boundaries[1][0] <= boundaries[1][1]) {
+            for (int x = boundaries[0][0]; x <= boundaries[0][1]; x += steps[0]) {
                 mouseInteractivity.dragMouseCustomizable(
-                    x, top, centerOfPuzzleX, centerOfPuzzleY, 30, 1
+                    x, boundaries[1][0], centerOfPuzzle[0], centerOfPuzzle[1], movementPortion, delayTime
                 );
             }
-            for (int y = top + yStep; y <= bottom; y += yStep) {
+            for (int y = boundaries[1][0] + steps[1]; y <= boundaries[1][1]; y += steps[0]) {
                 mouseInteractivity.dragMouseCustomizable(
-                    right, y, centerOfPuzzleX, centerOfPuzzleY, 30, 1
+                    boundaries[0][1], y, centerOfPuzzle[0], centerOfPuzzle[1], movementPortion, delayTime
 
                 );
             }
-            if (top < bottom) {
-                for (int x = right - xStep; x >= left; x -= xStep) {
+            if (boundaries[1][0] < boundaries[1][1]) {
+                for (int x = boundaries[0][1] - steps[0]; x >= boundaries[0][0]; x -= steps[0]) {
                     mouseInteractivity.dragMouseCustomizable(
-                        x, bottom, centerOfPuzzleX, centerOfPuzzleY, 30, 1
+                        x, boundaries[1][1], centerOfPuzzle[0], centerOfPuzzle[1], movementPortion, delayTime
 
                     );
                 }
             }
-            if (left < right) {
-                for (int y = bottom - yStep; y > top; y -= yStep) {
+            if (boundaries[0][0] < boundaries[0][1]) {
+                for (int y = boundaries[1][1] - steps[1]; y > boundaries[1][0]; y -= steps[1]) {
                     mouseInteractivity.dragMouseCustomizable(
-                        left, y, centerOfPuzzleX, centerOfPuzzleY, 30, 1
+                        boundaries[0][0], y, centerOfPuzzle[0], centerOfPuzzle[1], movementPortion, delayTime
 
                     );
                 }
             }
-            left += xStep;
-            right -= xStep;
-            top += yStep;
-            bottom -= yStep;
+            boundaries[0][0] += steps[0];
+            boundaries[0][1] -= steps[0];
+            boundaries[1][0] += steps[1];
+            boundaries[1][1] -= steps[1];
         }
     }
+
+    /*
     public void whirlpool(File dimensionsFile) throws IOException, AWTException, InterruptedException {
         MouseInteractivity mouseInteractivity = new MouseInteractivity();
         int[][] dimensions = parseDimensionsFile(dimensionsFile);
@@ -169,25 +201,28 @@ public class JigsawUtilities {
             }
         }
     }
+    */
 
     public void distributePieces(File dimensionsFile) throws Exception, IOException, AWTException  {
         MouseInteractivity mouseInteractivity = new MouseInteractivity();
-        int[][] dimensions = parseDimensionsFile(dimensionsFile);
-        int centerOfPuzzleX = (dimensions[1][0] + dimensions[3][0]) / 2;
-        int centerOfPuzzleY = (dimensions[1][1] + dimensions[3][1]) / 2;
-        int puzzlePieceWidth = dimensions[2][0] - dimensions[1][0];
-        int puzzlePieceHeight = dimensions[2][1] - dimensions[1][1];
-        int centerOfTopLeftX = (dimensions[1][0] + dimensions[2][0]) / 2;
-        int centerOfTopLeftY = (dimensions[1][1] + dimensions[2][1]) / 2;
-        int centerOfTopLeftRowX = centerOfTopLeftX + puzzlePieceWidth;
-        int centerOfTopLeftRowY = centerOfTopLeftY;
-        int centerOfBottomRightX = 0;
-        int centerOfBottomRightY = 0;
+        int[][] dimensions = parseDimensionsFileToLocations(dimensionsFile);
+        int[] centerOfPuzzle = dimensions[Position.PUZZLE_CENTER.ordinal()];
+        int[] centerOfTopLeft = dimensions[Position.TOP_LEFT_PIECE_CENTER.ordinal()];
+        int[] centerOfTopRight = dimensions[Position.TOP_RIGHT_PIECE_CENTER.ordinal()];
+        int[] centerOfBottomLeft = dimensions[Position.BOTTOM_LEFT_PIECE_CENTER.ordinal()];
+        int[] centerOfBottomRight = dimensions[Position.BOTTOM_RIGHT_PIECE_CENTER.ordinal()];
+        int[] centerOfTopLeftRow = dimensions[Position.TOP_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()];
+        int[] centerOfTopRightColumn = dimensions[Position.TOP_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()];
+        int[] centerOfBottomRightRow = dimensions[Position.BOTTOM_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()];
+        int[] centerOfBottomLeftColumn = dimensions[Position.BOTTOM_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()];
+        int[] centerOfCenterPiecesPile = dimensions[Position.CENTER_PIECES_PILE_CENTER.ordinal()];
         KeyboardControl keyboard = new KeyboardControl();
         keyboard.open();
+        int movementPortion = 30;
+        int delayTime = 1;
         try {
             while (true) {
-                mouseInteractivity.dragMouseCustomizable(centerOfPuzzleX, centerOfPuzzleY, centerOfTopLeftX, centerOfTopLeftY,30, 1);
+                mouseInteractivity.dragMouseCustomizable(centerOfPuzzle[0], centerOfPuzzle[1], centerOfTopLeft[0], centerOfTopLeft[1],movementPortion, delayTime);
                 int selection = keyboard.waitForKey();
                 if (selection == -1) {
                     break;
@@ -195,16 +230,32 @@ public class JigsawUtilities {
                 System.out.println("Selection: " + selection);
                 switch(selection) {
                     case 0:
-                        mouseInteractivity.dragMouseCustomizable(centerOfPuzzleX, centerOfPuzzleY, centerOfTopLeftX, centerOfTopLeftY,30, 1);
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfTopLeftRow[0], centerOfTopLeftRow[1],movementPortion, delayTime);
                         break;
                     case 1:
-
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfTopRightColumn[0], centerOfTopRightColumn[1],movementPortion, delayTime);
                         break;
                     case 2:
-
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfBottomRightRow[0], centerOfBottomRightRow[1],movementPortion, delayTime);
                         break;
                     case 3:
-
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfBottomLeftColumn[0], centerOfBottomLeftColumn[1],movementPortion, delayTime);
+                        break;
+                    case 4:
+                        // Not needed.
+                        break;
+                    case 5:
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfTopRight[0], centerOfTopRight[1],movementPortion, delayTime);
+                        break;
+                    case 6:
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfBottomRight[0], centerOfBottomRight[1],movementPortion, delayTime);
+                        break;
+                    case 7:
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfBottomLeft[0], centerOfBottomLeft[1],movementPortion, delayTime);
+                        break;
+                    case 8:
+                    case 9:
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfCenterPiecesPile[0], centerOfCenterPiecesPile[1],movementPortion, delayTime);
                         break;
                     default:
                 }

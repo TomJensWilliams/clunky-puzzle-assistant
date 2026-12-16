@@ -32,9 +32,9 @@ public class Jigsaw {
             } else if(input.equals("2")) {
                 jigsawUtilities.cyclone(dimensionsFile);
             } else if(input.equals("3")) {
-                jigsawUtilities.whirlpool(dimensionsFile);
-            } else if(input.equals("4")) {
                 jigsawUtilities.distributePieces(dimensionsFile);
+            } else if(input.equals("4")) {
+                //
             } else {
                 break;
             }
