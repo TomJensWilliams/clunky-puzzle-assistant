@@ -5,6 +5,7 @@ import java.awt.Robot;
 import java.awt.event.InputEvent;
 
 public class MouseInteractivity {
+
     public void dragMouse(int startX, int startY, int endX, int endY) throws AWTException, InterruptedException {
         dragMouseCustomizable(startX, startY, endX, endY, 120, 5);
     }

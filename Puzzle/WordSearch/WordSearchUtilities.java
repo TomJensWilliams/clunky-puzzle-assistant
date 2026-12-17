@@ -5,14 +5,14 @@ import Interactivity.MouseInteractivity;
 import FileHandling.FileHandling;
 
 import java.util.Scanner;
+import java.util.List;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.io.IOException;
+import java.io.File;
+import java.awt.event.KeyEvent;
 import java.awt.AWTException;
 import java.awt.Robot;
-import java.io.File;
-import java.io.IOException;
-import java.util.List;
-import java.awt.event.KeyEvent;
 
 public class WordSearchUtilities {
     
@@ -31,7 +31,7 @@ public class WordSearchUtilities {
         averageTopRowY = averageTopRowY / rowCursorLocations.length;
         averageLeftColumnX = averageLeftColumnX / columnCursorLocations.length;
         float averageTopRowXStep = ((float) (rowCursorLocations[rowCursorLocations.length - 1][0] - rowCursorLocations[0][0])) / (rowCursorLocations.length - 1);
-        float averageLeftColumnYStep = ((float) (columnCursorLocations[columnCursorLocations.length - 1][1] - columnCursorLocations[0][1])) / (rowCursorLocations.length - 1);
+        float averageLeftColumnYStep = ((float) (columnCursorLocations[columnCursorLocations.length - 1][1] - columnCursorLocations[0][1])) / (columnCursorLocations.length - 1);
         String fileContent = String.format("%d\n%d\n%f\n%f", averageLeftColumnX, averageTopRowY, averageTopRowXStep, averageLeftColumnYStep);
         String dimensionsFilePath = ".\\Data\\WordSearch\\Dimensions";
         String postFix = fileHandling.fixDeterminer(dimensionsFilePath);
@@ -42,7 +42,7 @@ public class WordSearchUtilities {
         return outputFile;
     }
 
-    public File findSolutions(Scanner scanner, File charactersFile, File wordsFile) throws IOException{
+    public File findSolutions(File charactersFile, File wordsFile) throws IOException{
         List<String> lines = Files.readAllLines(charactersFile.toPath());
         char[][] grid = new char[lines.size()][];
         for (int y = 0; y < lines.size(); y++) {
@@ -54,20 +54,17 @@ public class WordSearchUtilities {
         }
         String[] words = Files.readAllLines(wordsFile.toPath()).toArray(new String[0]);
         String outputString = "";
-        int printingIndex = 0;
-        for (String word : words) {
-            int[] result = findWord(grid, word);
+        for (int index = 0; index < words.length; index++) {
+            int[] result = findWord(grid, words[index]);
             if (result != null) {
-                int endX = result[0] + ((word.length() - 1) * result[2]);
-                int endY = result[1] + ((word.length() - 1) * result[3]);
-                // System.out.printf("%s: (%d, %d), direction (%d, %d)%n", word, result[0], result[1], result[2], result[3]);
+                int endX = result[0] + ((words[index].length() - 1) * result[2]);
+                int endY = result[1] + ((words[index].length() - 1) * result[3]);
                 outputString += String.format("%d %d %d %d", result[0], result[1], endX, endY);
-                printingIndex++;
-                if(printingIndex < words.length) {
+                if(index < (words.length - 1)) {
                     outputString += "\n";
                 }
             } else {
-                System.out.println(word + ": not found");
+                System.out.println(words[index] + ": not found");
             }
         }
         File folder = new File(".\\Data\\WordSearch\\Solutions");
@@ -147,7 +144,7 @@ public class WordSearchUtilities {
             int startY = location[1] + ((int) (steps[1] * numbers[outerIndex][1]));
             int endX = location[0] + ((int) (steps[0] * numbers[outerIndex][2]));
             int endY = location[1] + ((int) (steps[1] * numbers[outerIndex][3]));
-            mouseInteractivity.dragMouse(startX, startY, endX, endY);
+            mouseInteractivity.dragMouseCustomizable(startX, startY, endX, endY, 60, 3);
             Robot robot = new Robot();
             robot.keyPress(KeyEvent.VK_ALT);
             robot.keyPress(KeyEvent.VK_TAB);

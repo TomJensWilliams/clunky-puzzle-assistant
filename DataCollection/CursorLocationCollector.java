@@ -28,11 +28,9 @@ public class CursorLocationCollector {
             }
         }
         int[][] output = new int[points.size()][2];
-        int index = 0;
-        for (Point point : points) {
-            output[index][0] = point.x;
-            output[index][1] = point.y;
-            index++;
+        for (int index = 0; index < points.size(); index++) {
+            output[index][0] = points.get(index).x;
+            output[index][1] = points.get(index).y; 
         }
         return output;
     }

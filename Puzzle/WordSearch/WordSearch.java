@@ -1,9 +1,8 @@
 package Puzzle.WordSearch;
 
-import java.util.Scanner;
-
 import FileHandling.FileHandling;
 
+import java.util.Scanner;
 import java.awt.AWTException;
 import java.io.File;
 import java.io.IOException;
@@ -53,7 +52,7 @@ public class WordSearch {
                 } else if(wordsFile == null) {
                     System.out.println("You must select a word file before requesting a solution be created.");
                 } else {
-                    solutionsFile = wordSearchUtilities.findSolutions(scanner, charactersFile, wordsFile);
+                    solutionsFile = wordSearchUtilities.findSolutions(charactersFile, wordsFile);
                 }
             } else if(input.equals("5")) {
                 solutionsFile = fileHandling.findAFile(
@@ -69,7 +68,7 @@ public class WordSearch {
                     wordSearchUtilities.applySolutions(scanner, dimensionsFile, solutionsFile);
                 }
             } else if(input.equals("7")) {
-                System.out.println("There is no 3 option yet.");
+                System.out.println("There is no 7 option yet.");
             } else {
                 break;
             }

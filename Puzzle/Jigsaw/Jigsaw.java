@@ -1,9 +1,8 @@
 package Puzzle.Jigsaw;
 
-import java.util.Scanner;
-
 import FileHandling.FileHandling;
 
+import java.util.Scanner;
 import java.awt.AWTException;
 import java.io.File;
 import java.io.IOException;

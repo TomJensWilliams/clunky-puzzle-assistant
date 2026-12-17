@@ -101,17 +101,17 @@ public class JigsawUtilities {
         output[Position.TOP_RIGHT_PIECE_CENTER.ordinal()][1] = (locationCoordinates[1][1] + locationCoordinates[2][1]) / 2;
         output[Position.BOTTOM_LEFT_PIECE_CENTER.ordinal()][0] = (locationCoordinates[1][0] + locationCoordinates[2][0]) / 2;
         output[Position.BOTTOM_LEFT_PIECE_CENTER.ordinal()][1] = (locationCoordinates[5][1] + locationCoordinates[6][1]) / 2;
-        output[Position.BOTTOM_RIGHT_PIECE_CENTER.ordinal()][0] = (locationCoordinates[5][0] + locationCoordinates[6][1]) / 2;
+        output[Position.BOTTOM_RIGHT_PIECE_CENTER.ordinal()][0] = (locationCoordinates[5][0] + locationCoordinates[6][0]) / 2;
         output[Position.BOTTOM_RIGHT_PIECE_CENTER.ordinal()][1] = (locationCoordinates[5][1] + locationCoordinates[6][1]) / 2;
         
         output[Position.TOP_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()][0] = (locationCoordinates[2][0] + locationCoordinates[3][0]) / 2;
         output[Position.TOP_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()][1] = (locationCoordinates[1][1] + locationCoordinates[2][1]) / 2;
         output[Position.TOP_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()][0] = (locationCoordinates[5][0] + locationCoordinates[6][0]) / 2;
         output[Position.TOP_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()][1] = (locationCoordinates[2][1] + locationCoordinates[3][1]) / 2;
-        output[Position.BOTTOM_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()][0] = (locationCoordinates[4][0] + locationCoordinates[5][0]) / 2;
-        output[Position.BOTTOM_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()][1] = (locationCoordinates[5][1] + locationCoordinates[6][1]) / 2;
-        output[Position.BOTTOM_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()][0] = (locationCoordinates[1][0] + locationCoordinates[2][1]) / 2;
-        output[Position.BOTTOM_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()][1] = (locationCoordinates[4][1] + locationCoordinates[5][1]) / 2;
+        output[Position.BOTTOM_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()][0] = (locationCoordinates[1][0] + locationCoordinates[2][0]) / 2;
+        output[Position.BOTTOM_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()][1] = (locationCoordinates[4][1] + locationCoordinates[5][1]) / 2;
+        output[Position.BOTTOM_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()][0] = (locationCoordinates[4][0] + locationCoordinates[5][0]) / 2;
+        output[Position.BOTTOM_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()][1] = (locationCoordinates[5][1] + locationCoordinates[6][1]) / 2;
 
         output[Position.PUZZLE_CENTER.ordinal()][0] = (locationCoordinates[1][0] + locationCoordinates[6][0]) / 2;
         output[Position.PUZZLE_CENTER.ordinal()][1] = (locationCoordinates[1][1] + locationCoordinates[6][1]) / 2;
@@ -131,11 +131,11 @@ public class JigsawUtilities {
         int[] steps = { (puzzlePieceDimensions[0] / 3), (puzzlePieceDimensions[1] / 3)};
         int boundaries[][] = {
             {
-                dimensions[Position.SCREEN_TOP_LEFT.ordinal()][0] + (puzzlePieceDimensions[0] / 2),
+                dimensions[Position.SCREEN_TOP_LEFT.ordinal()][0],
                 dimensions[Position.SCREEN_BOTTOM_RIGHT.ordinal()][0] - (puzzlePieceDimensions[0] / 2)
             },
             {
-                dimensions[Position.SCREEN_TOP_LEFT.ordinal()][1] + (puzzlePieceDimensions[1] / 2),
+                dimensions[Position.SCREEN_TOP_LEFT.ordinal()][1],
                 dimensions[Position.SCREEN_BOTTOM_RIGHT.ordinal()][1] - (puzzlePieceDimensions[1] / 2)
             }
         };
