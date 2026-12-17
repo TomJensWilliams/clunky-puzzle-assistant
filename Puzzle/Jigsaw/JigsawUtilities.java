@@ -2,6 +2,7 @@ package Puzzle.Jigsaw;
 
 import DataCollection.CursorLocationCollector;
 import DataCollection.KeyboardControl;
+import DataCollection.ButtonControl;
 import FileHandling.FileHandling;
 import Interactivity.MouseInteractivity;
 
@@ -71,7 +72,8 @@ public class JigsawUtilities {
         BOTTOM_RIGHT_SIDE_PIECE_PILE_CENTER,
         PUZZLE_CENTER,
         CENTER_PIECES_PILE_CENTER,
-        PUZZLE_PIECE_DIMENSIONS
+        PUZZLE_PIECE_DIMENSIONS,
+        PUZZLE_DIMENSIONS,
     }
 
     public int[][] parseDimensionsFileToLocations(File dimensionsFile) throws IOException {
@@ -119,6 +121,8 @@ public class JigsawUtilities {
         output[Position.CENTER_PIECES_PILE_CENTER.ordinal()][1] = (locationCoordinates[2][1] + locationCoordinates[3][1]) / 2;
         output[Position.PUZZLE_PIECE_DIMENSIONS.ordinal()][0] = locationCoordinates[2][0] - locationCoordinates[1][0];
         output[Position.PUZZLE_PIECE_DIMENSIONS.ordinal()][1] = locationCoordinates[2][1] - locationCoordinates[1][1];
+        output[Position.PUZZLE_DIMENSIONS.ordinal()][0] = locationCoordinates[6][0] - locationCoordinates[1][0];
+        output[Position.PUZZLE_DIMENSIONS.ordinal()][1] = locationCoordinates[6][1] - locationCoordinates[1][1];
 
         return output;
     }
@@ -139,7 +143,7 @@ public class JigsawUtilities {
                 dimensions[Position.SCREEN_BOTTOM_RIGHT.ordinal()][1] - (puzzlePieceDimensions[1] / 2)
             }
         };
-        int movementPortion = 30;
+        int movementPortion = 5;
         int delayTime = 1;
         while (boundaries[0][0] <= boundaries[0][1] && boundaries[1][0] <= boundaries[1][1]) {
             for (int x = boundaries[0][0]; x <= boundaries[0][1]; x += steps[0]) {
@@ -216,54 +220,174 @@ public class JigsawUtilities {
         int[] centerOfBottomRightRow = dimensions[Position.BOTTOM_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()];
         int[] centerOfBottomLeftColumn = dimensions[Position.BOTTOM_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()];
         int[] centerOfCenterPiecesPile = dimensions[Position.CENTER_PIECES_PILE_CENTER.ordinal()];
-        KeyboardControl keyboard = new KeyboardControl();
-        keyboard.open();
+        int[] puzzlePieceDimensions = dimensions[Position.PUZZLE_PIECE_DIMENSIONS.ordinal()];
+        int[] grabFromTopRight = {puzzlePieceDimensions[0] / 4, puzzlePieceDimensions[1] / 4};
+        // KeyboardControl keyboard = new KeyboardControl();
+        // keyboard.open();
+        ButtonControl buttons = new ButtonControl();
+        buttons.open();
         int movementPortion = 30;
         int delayTime = 1;
         try {
             while (true) {
                 mouseInteractivity.dragMouseCustomizable(centerOfPuzzle[0], centerOfPuzzle[1], centerOfTopLeft[0], centerOfTopLeft[1],movementPortion, delayTime);
-                int selection = keyboard.waitForKey();
+                // int selection = keyboard.waitForKey();
+                int selection = buttons.waitForSelection();
                 if (selection == -1) {
                     break;
                 }
                 System.out.println("Selection: " + selection);
                 switch(selection) {
                     case 0:
-                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfTopLeftRow[0], centerOfTopLeftRow[1],movementPortion, delayTime);
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0] + grabFromTopRight[0], centerOfTopLeft[1] - grabFromTopRight[1], centerOfTopLeftRow[0] + grabFromTopRight[0], centerOfTopLeftRow[1] - grabFromTopRight[1],movementPortion, delayTime);
                         break;
                     case 1:
-                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfTopRightColumn[0], centerOfTopRightColumn[1],movementPortion, delayTime);
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0] + grabFromTopRight[0], centerOfTopLeft[1] - grabFromTopRight[1], centerOfTopRightColumn[0] + grabFromTopRight[0], centerOfTopRightColumn[1] - grabFromTopRight[1],movementPortion, delayTime);
                         break;
                     case 2:
-                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfBottomRightRow[0], centerOfBottomRightRow[1],movementPortion, delayTime);
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0] + grabFromTopRight[0], centerOfTopLeft[1] - grabFromTopRight[1], centerOfBottomRightRow[0] + grabFromTopRight[0], centerOfBottomRightRow[1] - grabFromTopRight[1],movementPortion, delayTime);
                         break;
                     case 3:
-                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfBottomLeftColumn[0], centerOfBottomLeftColumn[1],movementPortion, delayTime);
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0] + grabFromTopRight[0], centerOfTopLeft[1] - grabFromTopRight[1], centerOfBottomLeftColumn[0] + grabFromTopRight[0], centerOfBottomLeftColumn[1] - grabFromTopRight[1],movementPortion, delayTime);
                         break;
                     case 4:
                         // Not needed.
                         break;
                     case 5:
-                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfTopRight[0], centerOfTopRight[1],movementPortion, delayTime);
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0] + grabFromTopRight[0], centerOfTopLeft[1] - grabFromTopRight[1], centerOfTopRight[0] + grabFromTopRight[0], centerOfTopRight[1] - grabFromTopRight[1],movementPortion, delayTime);
                         break;
                     case 6:
-                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfBottomRight[0], centerOfBottomRight[1],movementPortion, delayTime);
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0] + grabFromTopRight[0], centerOfTopLeft[1] - grabFromTopRight[1], centerOfBottomRight[0] + grabFromTopRight[0], centerOfBottomRight[1] - grabFromTopRight[1],movementPortion, delayTime);
                         break;
                     case 7:
-                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfBottomLeft[0], centerOfBottomLeft[1],movementPortion, delayTime);
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0] + grabFromTopRight[0], centerOfTopLeft[1] - grabFromTopRight[1], centerOfBottomLeft[0] + grabFromTopRight[0], centerOfBottomLeft[1] - grabFromTopRight[1],movementPortion, delayTime);
                         break;
                     case 8:
                     case 9:
-                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0], centerOfTopLeft[1], centerOfCenterPiecesPile[0], centerOfCenterPiecesPile[1],movementPortion, delayTime);
+                        mouseInteractivity.dragMouseCustomizable(centerOfTopLeft[0] + grabFromTopRight[0], centerOfTopLeft[1] - grabFromTopRight[1], centerOfCenterPiecesPile[0] + grabFromTopRight[0], centerOfCenterPiecesPile[1] - grabFromTopRight[1],movementPortion, delayTime);
                         break;
                     default:
                 }
-                keyboard.focus();
+                // keyboard.focus();
             }
         } finally {
-            keyboard.close();
+            // keyboard.close();
+            buttons.close();
         }
         System.out.println("Keyboard Finished.");
+    }
+
+    public void placeTopRowPieces(File dimensionsFile) throws IOException, AWTException, InterruptedException {
+        MouseInteractivity mouseInteractivity = new MouseInteractivity();
+        int[][] dimensions = parseDimensionsFileToLocations(dimensionsFile);
+        int[] startPoint = dimensions[Position.TOP_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()].clone();
+        int[] endPoint = dimensions[Position.TOP_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()].clone();
+        int[] puzzlePieceDimensions = dimensions[Position.PUZZLE_PIECE_DIMENSIONS.ordinal()];
+        int[] puzzleDimensions = dimensions[Position.PUZZLE_DIMENSIONS.ordinal()];
+        int puzzleWidthInPieces = puzzleDimensions[0] / puzzlePieceDimensions[0];
+        endPoint[0] = endPoint[0] + puzzlePieceDimensions[0];
+        float movementPortion = 60;
+        int delayTime = 3;
+        for(int outerIndex = 0; outerIndex < (puzzleWidthInPieces - 3); outerIndex++) {
+            for(int innerIndex = outerIndex; innerIndex < (puzzleWidthInPieces- 3); innerIndex++) {
+                mouseInteractivity.dragMouseCustomizable(startPoint[0], startPoint[1], endPoint[0], endPoint[1], movementPortion, delayTime);
+            }
+            startPoint[0] = startPoint[0] + puzzlePieceDimensions[0];
+            endPoint[0] = endPoint[0] + puzzlePieceDimensions[0];
+        }
+    }
+
+    public void placeRightColumnPieces(File dimensionsFile) throws IOException, AWTException, InterruptedException {
+        MouseInteractivity mouseInteractivity = new MouseInteractivity();
+        int[][] dimensions = parseDimensionsFileToLocations(dimensionsFile);
+        int[] startPoint = dimensions[Position.TOP_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()].clone();
+        int[] endPoint = dimensions[Position.TOP_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()].clone();
+        int[] puzzlePieceDimensions = dimensions[Position.PUZZLE_PIECE_DIMENSIONS.ordinal()];
+        int[] puzzleDimensions = dimensions[Position.PUZZLE_DIMENSIONS.ordinal()];
+        int puzzleHeightInPieces = puzzleDimensions[1] / puzzlePieceDimensions[1];
+        System.out.println(String.format("%d %d %d %d", startPoint[0], startPoint[1], endPoint[0], endPoint[1]));
+        endPoint[1] = endPoint[1] + puzzlePieceDimensions[1];
+        System.out.println(String.format("%d %d %d %d", startPoint[0], startPoint[1], endPoint[0], endPoint[1]));
+        float movementPortion = 60;
+        int delayTime = 3;
+        System.out.println("Here");
+        for(int outerIndex = 0; outerIndex < (puzzleHeightInPieces - 3); outerIndex++) {
+            System.out.println("There");
+            for(int innerIndex = outerIndex; innerIndex < (puzzleHeightInPieces- 3); innerIndex++) {
+                System.out.println(String.format("%d %d %d %d", startPoint[0], startPoint[1], endPoint[0], endPoint[1]));
+                mouseInteractivity.dragMouseCustomizable(startPoint[0], startPoint[1], endPoint[0], endPoint[1], movementPortion, delayTime);
+            }
+            startPoint[1] = startPoint[1] + puzzlePieceDimensions[1];
+            endPoint[1] = endPoint[1] + puzzlePieceDimensions[1];
+        }
+    }
+
+    public void placeBottomRowPieces(File dimensionsFile) throws IOException, AWTException, InterruptedException {
+        MouseInteractivity mouseInteractivity = new MouseInteractivity();
+        int[][] dimensions = parseDimensionsFileToLocations(dimensionsFile);
+        int[] startPoint = dimensions[Position.BOTTOM_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()].clone();
+        int[] endPoint = dimensions[Position.BOTTOM_RIGHT_SIDE_PIECE_PILE_CENTER.ordinal()].clone();
+        int[] puzzlePieceDimensions = dimensions[Position.PUZZLE_PIECE_DIMENSIONS.ordinal()];
+        int[] puzzleDimensions = dimensions[Position.PUZZLE_DIMENSIONS.ordinal()];
+        int puzzleWidthInPieces = puzzleDimensions[0] / puzzlePieceDimensions[0];
+        endPoint[0] = endPoint[0] - puzzlePieceDimensions[0];
+        float movementPortion = 60;
+        int delayTime = 3;
+        for(int outerIndex = 0; outerIndex < (puzzleWidthInPieces - 3); outerIndex++) {
+            for(int innerIndex = outerIndex; innerIndex < (puzzleWidthInPieces- 3); innerIndex++) {
+                mouseInteractivity.dragMouseCustomizable(startPoint[0], startPoint[1], endPoint[0], endPoint[1], movementPortion, delayTime);
+            }
+            startPoint[0] = startPoint[0] - puzzlePieceDimensions[0];
+            endPoint[0] = endPoint[0] - puzzlePieceDimensions[0];
+        }
+    }
+
+    public void placeLeftColumnPieces(File dimensionsFile) throws IOException, AWTException, InterruptedException {
+        MouseInteractivity mouseInteractivity = new MouseInteractivity();
+        int[][] dimensions = parseDimensionsFileToLocations(dimensionsFile);
+        int[] startPoint = dimensions[Position.BOTTOM_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()].clone();
+        int[] endPoint = dimensions[Position.BOTTOM_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()].clone();
+        int[] puzzlePieceDimensions = dimensions[Position.PUZZLE_PIECE_DIMENSIONS.ordinal()];
+        int[] puzzleDimensions = dimensions[Position.PUZZLE_DIMENSIONS.ordinal()];
+        int puzzleHeightInPieces = puzzleDimensions[1] / puzzlePieceDimensions[1];
+        endPoint[1] = endPoint[1] - puzzlePieceDimensions[1];
+        float movementPortion = 60;
+        int delayTime = 3;
+        for(int outerIndex = 0; outerIndex < (puzzleHeightInPieces - 3); outerIndex++) {
+            for(int innerIndex = outerIndex; innerIndex < (puzzleHeightInPieces- 3); innerIndex++) {
+                mouseInteractivity.dragMouseCustomizable(startPoint[0], startPoint[1], endPoint[0], endPoint[1], movementPortion, delayTime);
+            }
+            startPoint[1] = startPoint[1] - puzzlePieceDimensions[1];
+            endPoint[1] = endPoint[1] - puzzlePieceDimensions[1];
+        }
+    }
+
+    public void placeDesignatedRowPieces(File dimensionsFile, int row) throws IOException, AWTException, InterruptedException {
+        MouseInteractivity mouseInteractivity = new MouseInteractivity();
+        KeyboardControl keyboardControl = new KeyboardControl();
+        int[][] dimensions = parseDimensionsFileToLocations(dimensionsFile);
+        int[] startPoint = dimensions[Position.TOP_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()].clone();
+        int[] endPoint = dimensions[Position.TOP_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()].clone();
+        int[] puzzlePieceDimensions = dimensions[Position.PUZZLE_PIECE_DIMENSIONS.ordinal()];
+        int[] puzzleDimensions = dimensions[Position.PUZZLE_DIMENSIONS.ordinal()];
+        int puzzleWidthInPieces = puzzleDimensions[0] / puzzlePieceDimensions[0];
+        startPoint[1] = startPoint[1] + (row * puzzlePieceDimensions[1]);
+        endPoint[1]= endPoint[1] + (row * puzzlePieceDimensions[1]);
+        endPoint[0] = endPoint[0] + puzzlePieceDimensions[0];
+        float movementPortion = 60;
+        int delayTime = 3;
+        for(int outerIndex = 0; outerIndex < (puzzleWidthInPieces - 3); outerIndex++) {
+            for(int innerIndex = 0; innerIndex < (puzzleWidthInPieces- 3); innerIndex++) {
+                mouseInteractivity.dragMouseCustomizable(startPoint[0], startPoint[1], endPoint[0], endPoint[1], movementPortion, delayTime);
+            }
+            startPoint[0] = startPoint[0] + puzzlePieceDimensions[0];
+            endPoint[0] = endPoint[0] + puzzlePieceDimensions[0];
+        }
+        endPoint = dimensions[Position.TOP_LEFT_SIDE_PIECE_PILE_CENTER.ordinal()].clone();
+        endPoint[1]= endPoint[1] + ((row + 1) * puzzlePieceDimensions[1]);
+        for(int innerIndex = 0; innerIndex < (puzzleWidthInPieces- 3); innerIndex++) {
+            mouseInteractivity.dragMouseCustomizable(startPoint[0], startPoint[1], endPoint[0], endPoint[1], movementPortion, delayTime);
+        }
+        keyboardControl.focus();
     }
 }
